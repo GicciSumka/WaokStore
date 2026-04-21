@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Project Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .admin-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-badge {
+            padding: 6px 14px;
+            background: var(--error);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .admin-stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .admin-stat {
+            padding: 12px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .admin-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .admin-stat-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .admin-section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--warning);
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .moderation-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all var(--transition-fast);
+        }
+
+        .moderation-card:hover {
+            border-color: var(--glass-highlight);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 16px;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-decoration: none;
+            margin-bottom: 16px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-link:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .action-btn.approve {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+
+        .action-btn.approve:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .action-btn.reject {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .action-btn.reject:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            font-size: 2.5rem;
+        }
+
+        .empty-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            color: var(--text-muted);
+        }
+
+        .login-prompt {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .login-prompt-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            font-size: 2.5rem;
+        }
+
+        .login-prompt-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .login-prompt-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 400px;
+        }
+
+        .password-form {
+            display: flex;
+            gap: 12px;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .password-input {
+            flex: 1;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .password-submit {
+            padding: 14px 24px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .password-submit:hover {
+            transform: scale(1.05);
+        }
+
+        .error-message {
+            color: var(--error);
+            margin-top: 12px;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .card-header {
+                flex-direction: column;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="bg-gradient"></div>
+        <div class="bg-mesh">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <header class="header glass">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Project Store</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Каталог</a>
+                    <a href="add-project.html" class="nav-link" title="Добавить проект">+</a>
+                    <a href="profile.html" class="nav-link">Профиль</a>
+                    <a href="admin.html" class="nav-link admin-link active" title="Admin">⚙️</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main admin-page" id="adminContent">
+            <!-- Content loaded by JS -->
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 Project Store. Admin Panel.</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        const ADMIN_PASSWORD = 'admin123'; // Simple password for demo
+
+        const adminContent = document.getElementById('adminContent');
+
+        function checkAccess() {
+            const isAdmin = sessionStorage.getItem('adminAccess') === 'true';
+            
+            if (!isAdmin) {
+                renderLoginPrompt();
+            } else {
+                renderAdminPanel();
+            }
+        }
+
+        function renderLoginPrompt() {
+            adminContent.innerHTML = `
+                <div class="login-prompt">
+                    <div class="login-prompt-icon">🔐</div>
+                    <h1 class="login-prompt-title">Доступ ограничен</h1>
+                    <p class="login-prompt-text">Введите пароль для входа в панель администратора</p>
+                    <form class="password-form" id="passwordForm">
+                        <input type="password" class="password-input" id="passwordInput" placeholder="Пароль" required>
+                        <button type="submit" class="password-submit">Войти</button>
+                    </form>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+            `;
+
+            document.getElementById('passwordForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('passwordInput').value;
+                const errorEl = document.getElementById('passwordError');
+
+                if (password === ADMIN_PASSWORD) {
+                    sessionStorage.setItem('adminAccess', 'true');
+                    renderAdminPanel();
+                } else {
+                    errorEl.textContent = 'Неверный пароль';
+                }
+            });
+        }
+
+        function renderAdminPanel() {
+            const pending = JSON.parse(localStorage.getItem('pendingProjects') || '[]');
+            const approved = JSON.parse(localStorage.getItem('approvedProjects') || '[]');
+
+            adminContent.innerHTML = `
+                <div class="admin-header">
+                    <h1 class="admin-title">
+                        Панель администратора
+                        <span class="admin-badge">ADMIN</span>
+                    </h1>
+                    <div class="admin-stats">
+                        <div class="admin-stat">
+                            <div class="admin-stat-value">${pending.length}</div>
+                            <div class="admin-stat-label">На модерации</div>
+                        </div>
+                        <div class="admin-stat">
+                            <div class="admin-stat-value">${approved.length}</div>
+                            <div class="admin-stat-label">Одобрено</div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="admin-section">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        На модерации
+                    </h2>
+                    
+                    ${pending.length === 0 ? `
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <h3 class="empty-title">Нет проектов на модерации</h3>
+                            <p class="empty-text">Все проекты рассмотрены</p>
+                        </div>
+                    ` : `
+                        <div class="projects-list">
+                            ${pending.map((project, index) => `
+                                <div class="moderation-card" data-id="${project.id}" style="animation: fadeInUp 0.3s ease ${index * 0.1}s both">
+                                    <div class="card-header">
+                                        <div>
+                                            <h3 class="card-title">${project.name}</h3>
+                                            <div class="card-meta">
+                                                <span class="card-meta-item">👤 ${project.submittedBy}</span>
+                                                <span class="card-meta-item">📅 ${new Date(project.submittedAt).toLocaleDateString('ru-RU')}</span>
+                                                <span class="card-meta-item">🏷️ ${project.version}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-description">${project.description}</p>
+                                    <a href="${project.downloadUrl}" target="_blank" class="card-link">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                        </svg>
+                                        ${project.downloadUrl}
+                                    </a>
+                                    <div class="card-actions">
+                                        <button class="action-btn approve" onclick="approveProject(${project.id})">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                                <polyline points="20 6 9 17 4 12"/>
+                                            </svg>
+                                            Одобрить
+                                        </button>
+                                        <button class="action-btn reject" onclick="rejectProject(${project.id})">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                                <line x1="6" y1="6" x2="18" y2="18"/>
+                                            </svg>
+                                            Отклонить
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </section>
+
+                <section class="admin-section">
+                    <h2 class="section-title" style="color: var(--success);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Одобренные проекты
+                    </h2>
+                    
+                    ${approved.length === 0 ? `
+                        <div class="empty-state">
+                            <div class="empty-icon">📦</div>
+                            <h3 class="empty-title">Нет одобренных проектов</h3>
+                            <p class="empty-text">Пока не одобрен ни один проект</p>
+                        </div>
+                    ` : `
+                        <div class="projects-list">
+                            ${approved.slice(-5).reverse().map((project, index) => `
+                                <div class="moderation-card" style="opacity: 0.7; animation: fadeInUp 0.3s ease ${index * 0.1}s both">
+                                    <div class="card-header">
+                                        <div>
+                                            <h3 class="card-title">${project.name}</h3>
+                                            <div class="card-meta">
+                                                <span class="card-meta-item">✅ Одобрено</span>
+                                                <span class="card-meta-item">🏷️ ${project.version}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-description">${project.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </section>
+            `;
+        }
+
+        function approveProject(id) {
+            const pending = JSON.parse(localStorage.getItem('pendingProjects') || '[]');
+            const project = pending.find(p => p.id === id);
+            
+            if (!project) return;
+
+            // Update status
+            project.status = 'approved';
+            project.badges = ['NEW'];
+            
+            // Add to approved
+            const approved = JSON.parse(localStorage.getItem('approvedProjects') || '[]');
+            approved.push(project);
+            localStorage.setItem('approvedProjects', JSON.stringify(approved));
+            
+            // Remove from pending
+            const updatedPending = pending.filter(p => p.id !== id);
+            localStorage.setItem('pendingProjects', JSON.stringify(updatedPending));
+            
+            // Re-render
+            renderAdminPanel();
+            
+            // Show toast
+            showToast('Проект одобрен и добавлен в каталог');
+        }
+
+        function rejectProject(id) {
+            if (!confirm('Вы уверены, что хотите отклонить этот проект?')) return;
+            
+            const pending = JSON.parse(localStorage.getItem('pendingProjects') || '[]');
+            const project = pending.find(p => p.id === id);
+            
+            if (!project) return;
+
+            // Update status
+            project.status = 'rejected';
+            
+            // Add to rejected (for history)
+            const rejected = JSON.parse(localStorage.getItem('rejectedProjects') || '[]');
+            rejected.push(project);
+            localStorage.setItem('rejectedProjects', JSON.stringify(rejected));
+            
+            // Remove from pending
+            const updatedPending = pending.filter(p => p.id !== id);
+            localStorage.setItem('pendingProjects', JSON.stringify(updatedPending));
+            
+            // Re-render
+            renderAdminPanel();
+            
+            // Show toast
+            showToast('Проект отклонен');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 24px;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                padding: 16px 32px;
+                border-radius: var(--radius-md);
+                color: var(--text-primary);
+                font-weight: 500;
+                z-index: 300;
+                animation: toastIn 0.3s ease forwards;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Initialize
+        checkAccess();
+    </script>
+    <script src="device-check.js"></script>
+    <script src="telegram-auth.js"></script>
+</body>
+</html>

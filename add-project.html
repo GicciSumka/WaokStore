@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить проект — Project Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .add-project-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .form-label span {
+            color: var(--error);
+            margin-left: 4px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.875rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        .form-hint {
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            margin-top: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-message.visible {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 50%;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .success-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .add-project-page {
+                padding: 100px 16px 40px;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="bg-gradient"></div>
+        <div class="bg-mesh">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <header class="header glass">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Project Store</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Каталог</a>
+                    <a href="add-project.html" class="nav-link active" title="Добавить проект">+</a>
+                    <a href="profile.html" class="nav-link">Профиль</a>
+                    <a href="admin.html" class="nav-link admin-link" title="Admin">⚙️</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main add-project-page">
+            <div class="form-card" id="formCard">
+                <div class="form-header">
+                    <h1 class="form-title">Добавить проект</h1>
+                    <p class="form-subtitle">Предложите свой проект для публикации в каталоге</p>
+                </div>
+
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label class="form-label">Название проекта <span>*</span></label>
+                        <input type="text" class="form-input" id="projectName" placeholder="Например: MyAwesomeApp" required>
+                        <div class="form-error" id="nameError">Введите название проекта</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Описание <span>*</span></label>
+                        <textarea class="form-textarea" id="projectDescription" placeholder="Краткое описание функций и возможностей..." required></textarea>
+                        <div class="form-error" id="descriptionError">Введите описание проекта</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ссылка на скачивание <span>*</span></label>
+                        <input type="url" class="form-input" id="projectUrl" placeholder="https://example.com/download" required>
+                        <div class="form-hint">Прямая ссылка на файл или страницу загрузки</div>
+                        <div class="form-error" id="urlError">Введите корректный URL</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Версия <span>*</span></label>
+                        <input type="text" class="form-input" id="projectVersion" placeholder="Например: v1.0.0" required>
+                        <div class="form-error" id="versionError">Введите версию проекта</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                        Отправить на модерацию
+                    </button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">✓</div>
+                    <h2 class="success-title">Проект отправлен!</h2>
+                    <p class="success-text">Ваш проект находится на модерации. После проверки он появится в каталоге.</p>
+                    <a href="index.html" class="back-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        Вернуться в каталог
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 Project Store. Все проекты проходят модерацию.</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check auth
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        const form = document.getElementById('projectForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        // Validation
+        function validateUrl(url) {
+            try {
+                new URL(url);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function showError(fieldId, show) {
+            const error = document.getElementById(fieldId + 'Error');
+            const input = document.getElementById(fieldId);
+            if (show) {
+                error.classList.add('visible');
+                input.style.borderColor = 'var(--error)';
+            } else {
+                error.classList.remove('visible');
+                input.style.borderColor = '';
+            }
+        }
+
+        // Clear errors on input
+        ['projectName', 'projectDescription', 'projectUrl', 'projectVersion'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                showError(id.replace('project', '').toLowerCase(), false);
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('projectName').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const url = document.getElementById('projectUrl').value.trim();
+            const version = document.getElementById('projectVersion').value.trim();
+
+            let hasError = false;
+
+            if (!name) {
+                showError('name', true);
+                hasError = true;
+            }
+
+            if (!description) {
+                showError('description', true);
+                hasError = true;
+            }
+
+            if (!url || !validateUrl(url)) {
+                showError('url', true);
+                hasError = true;
+            }
+
+            if (!version) {
+                showError('version', true);
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Submit project
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite">
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="20"/>
+                </svg>
+                Отправка...
+            `;
+
+            setTimeout(() => {
+                const project = {
+                    id: Date.now(),
+                    name,
+                    description,
+                    version,
+                    downloadUrl: url,
+                    size: 'Неизвестно',
+                    downloads: 0,
+                    icon: '📦',
+                    iconBg: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                    badges: [],
+                    status: 'pending',
+                    submittedBy: user.name,
+                    submittedById: user.id,
+                    submittedAt: new Date().toISOString()
+                };
+
+                // Save to pending projects
+                const pending = JSON.parse(localStorage.getItem('pendingProjects') || '[]');
+                pending.push(project);
+                localStorage.setItem('pendingProjects', JSON.stringify(pending));
+
+                // Show success
+                form.style.display = 'none';
+                successMessage.classList.add('visible');
+            }, 1500);
+        });
+    </script>
+    <script src="device-check.js"></script>
+    <script src="telegram-auth.js"></script>
+</body>
+</html>

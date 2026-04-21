@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Project Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .login-logo-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-md);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .login-logo-text {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 40px;
+        }
+
+        .login-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .login-btn:hover {
+            border-color: var(--glass-highlight);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .login-btn:hover::before {
+            opacity: 1;
+        }
+
+        .login-btn svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .login-btn.telegram {
+            background: linear-gradient(135deg, rgba(34, 158, 217, 0.15) 0%, rgba(34, 158, 217, 0.05) 100%);
+            border-color: rgba(34, 158, 217, 0.3);
+        }
+
+        .login-btn.telegram:hover {
+            border-color: rgba(34, 158, 217, 0.6);
+            box-shadow: 0 8px 24px rgba(34, 158, 217, 0.25);
+        }
+
+        .login-btn.google {
+            background: linear-gradient(135deg, rgba(234, 67, 53, 0.1) 0%, rgba(251, 188, 5, 0.05) 50%, rgba(52, 168, 83, 0.05) 100%);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .login-btn.google:hover {
+            border-color: rgba(234, 67, 53, 0.4);
+            box-shadow: 0 8px 24px rgba(234, 67, 53, 0.15);
+        }
+
+        .login-btn.guest {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        .login-footer {
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            line-height: 1.6;
+        }
+
+        .login-footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .login-footer a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Loading State */
+        .login-loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 40px 0;
+        }
+
+        .login-loading.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .login-spinner {
+            width: 56px;
+            height: 56px;
+            border: 3px solid var(--glass-border);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .login-loading-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 24px;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .login-btn {
+                padding: 14px 20px;
+                font-size: 0.9375rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="bg-gradient"></div>
+        <div class="bg-mesh">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <div class="login-page">
+            <div class="login-container">
+                <div class="login-card" id="loginForm">
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                                <path d="M2 17L12 22L22 17"/>
+                                <path d="M2 12L12 17L22 12"/>
+                            </svg>
+                        </div>
+                        <span class="login-logo-text">Project Store</span>
+                    </div>
+
+                    <h1 class="login-title">Добро пожаловать</h1>
+                    <p class="login-subtitle">Войдите, чтобы получить доступ к загрузкам</p>
+
+                    <div class="login-methods" id="loginMethods">
+                        <button class="login-btn telegram" data-method="telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                            </svg>
+                            Войти через Telegram
+                        </button>
+
+                        <button class="login-btn google" data-method="google">
+                            <svg viewBox="0 0 24 24">
+                                <path fill="#EA4335" d="M12 5.04c1.67 0 3.17.6 4.35 1.76l3.24-3.24C17.54 1.35 15.04.25 12 .25 7.46.25 3.51 2.7 1.56 6.36l3.75 2.91C6.36 6.51 8.92 5.04 12 5.04z"/>
+                                <path fill="#34A853" d="M23.75 12.25c0-.83-.07-1.63-.2-2.4H12v4.56h6.6c-.29 1.48-1.09 2.73-2.27 3.57l3.68 2.87c2.15-1.98 3.39-4.9 3.39-8.4z"/>
+                                <path fill="#FBBC05" d="M5.31 14.27l-3.75 2.91C4.51 21.3 8.46 23.75 12 23.75c3.04 0 5.54-1.1 7.39-2.93l-3.68-2.87c-1.02.68-2.33 1.08-3.71 1.08-2.87 0-5.31-1.93-6.18-4.54z"/>
+                                <path fill="#4285F4" d="M12 5.04c2.87 0 5.31 1.93 6.18 4.54h.01l3.75-2.91C19.49 2.7 15.54.25 12 .25c-3.04 0-5.54 1.1-7.39 2.93l3.75 2.91c.87-2.61 3.31-4.54 6.18-4.54z"/>
+                            </svg>
+                            Войти через Google
+                        </button>
+
+                        <div class="login-divider">или</div>
+
+                        <button class="login-btn guest" data-method="guest">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Продолжить как гость
+                        </button>
+                    </div>
+
+                    <div class="login-loading" id="loginLoading">
+                        <div class="login-spinner"></div>
+                        <p class="login-loading-text" id="loadingText">Подключение...</p>
+                    </div>
+
+                    <p class="login-footer">
+                        Нажимая "Войти", вы соглашаетесь с<br>
+                        <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="telegram-auth.js"></script>
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('user')) {
+            window.location.href = 'index.html';
+        }
+
+        const loginMethods = document.getElementById('loginMethods');
+        const loginLoading = document.getElementById('loginLoading');
+        const loadingText = document.getElementById('loadingText');
+        const loginForm = document.getElementById('loginForm');
+
+        // Check if we're in Telegram WebApp
+        const isTelegramWebApp = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe;
+
+        if (isTelegramWebApp) {
+            // Auto-login with Telegram
+            const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+            
+            if (tgUser) {
+                // Show loading
+                loginMethods.classList.add('hidden');
+                loginLoading.classList.add('active');
+                loadingText.textContent = 'Авторизация через Telegram...';
+
+                // Initialize Telegram WebApp
+                TelegramAuth.init();
+
+                // Auto-login
+                setTimeout(() => {
+                    const user = TelegramAuth.autoLogin();
+                    
+                    if (user) {
+                        loadingText.textContent = 'Добро пожаловать, ' + user.name + '!';
+                        
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 800);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Mock users for fallback
+        const mockUsers = {
+            telegram: {
+                name: 'Telegram User',
+                avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=telegram&backgroundColor=b6e3f4',
+                type: 'telegram'
+            },
+            google: {
+                name: 'Google User',
+                avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=google&backgroundColor=c0aede',
+                type: 'google'
+            },
+            guest: {
+                name: 'Гость',
+                avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=guest&backgroundColor=ffdfbf',
+                type: 'guest'
+            }
+        };
+
+        const loadingMessages = {
+            telegram: ['Подключение к Telegram...', 'Получение данных...', 'Авторизация...'],
+            google: ['Подключение к Google...', 'Проверка учетной записи...', 'Авторизация...'],
+            guest: ['Создание профиля...', 'Настройка...', 'Готово!']
+        };
+
+        document.querySelectorAll('.login-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const method = btn.dataset.method;
+                startLogin(method);
+            });
+        });
+
+        function startLogin(method) {
+            // Hide buttons, show loading
+            loginMethods.classList.add('hidden');
+            loginLoading.classList.add('active');
+
+            const messages = loadingMessages[method];
+            let step = 0;
+
+            // Cycle through loading messages
+            const messageInterval = setInterval(() => {
+                loadingText.textContent = messages[step % messages.length];
+                step++;
+            }, 600);
+
+            // Simulate login process
+            setTimeout(() => {
+                clearInterval(messageInterval);
+
+                let userData;
+                
+                if (method === 'telegram' && isTelegramWebApp) {
+                    // Use real Telegram data
+                    const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+                    userData = {
+                        id: tgUser.id,
+                        name: tgUser.first_name + (tgUser.last_name ? ' ' + tgUser.last_name : ''),
+                        username: tgUser.username,
+                        avatar: tgUser.photo_url || `https://api.dicebear.com/7.x/avataaars/svg?seed=${tgUser.id}&backgroundColor=b6e3f4`,
+                        type: 'telegram',
+                        telegramId: tgUser.id,
+                        isTelegramUser: true,
+                        joinedDate: new Date().toLocaleDateString('ru-RU', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        }),
+                        downloads: [],
+                        favorites: [],
+                        downloadsCount: 0
+                    };
+                } else {
+                    // Use mock data
+                    userData = {
+                        ...mockUsers[method],
+                        joinedDate: new Date().toLocaleDateString('ru-RU', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        }),
+                        downloads: [],
+                        favorites: [],
+                        downloadsCount: 0
+                    };
+                }
+
+                // Save to localStorage
+                localStorage.setItem('user', JSON.stringify(userData));
+                
+                // Save Telegram auth marker if from Telegram
+                if (method === 'telegram' && isTelegramWebApp) {
+                    localStorage.setItem('telegramAuth', JSON.stringify({
+                        timestamp: Date.now(),
+                        userId: tgUser.id
+                    }));
+                }
+
+                // Redirect to main page
+                loadingText.textContent = 'Вход выполнен!';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 500);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

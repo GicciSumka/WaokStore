@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Project Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-page {
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--glass-border);
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+            background: var(--glass-bg);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .profile-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .profile-type.telegram {
+            background: rgba(34, 158, 217, 0.15);
+            border-color: rgba(34, 158, 217, 0.3);
+            color: #229ed9;
+        }
+
+        .profile-type.google {
+            background: rgba(234, 67, 53, 0.1);
+            border-color: rgba(234, 67, 53, 0.3);
+            color: #ea4335;
+        }
+
+        .profile-type.guest {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: #6366f1;
+        }
+
+        .profile-joined {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-highlight);
+        }
+
+        .profile-btn.logout {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .profile-btn.logout:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .profile-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Stats Section */
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.5s ease 0.1s both;
+        }
+
+        .profile-stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all var(--transition-fast);
+        }
+
+        .profile-stat-card:hover {
+            border-color: var(--glass-highlight);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-md);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stat-data {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        .profile-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .profile-section {
+            animation: fadeInUp 0.5s ease 0.2s both;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-primary);
+        }
+
+        .section-count {
+            padding: 4px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Lists */
+        .profile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .profile-item:hover {
+            border-color: var(--glass-highlight);
+            transform: translateX(4px);
+        }
+
+        .item-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-meta {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .item-action {
+            padding: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .item-action:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .item-action svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            font-size: 2rem;
+        }
+
+        .empty-title {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Not Logged In State */
+        .not-logged {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .not-logged-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            font-size: 2.5rem;
+        }
+
+        .not-logged-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .not-logged-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 400px;
+        }
+
+        .not-logged-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .not-logged-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+        }
+
+        .profile-username {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+
+            .profile-actions {
+                width: 100%;
+                justify-content: center;
+                margin-top: 16px;
+            }
+
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-stat-card {
+                padding: 16px;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .stat-value {
+                font-size: 1.25rem;
+            }
+
+            .item-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="bg-gradient"></div>
+        <div class="bg-mesh">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header glass">
+            <div class="header-content">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Project Store</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Каталог</a>
+                    <a href="add-project.html" class="nav-link" title="Добавить проект">+</a>
+                    <a href="profile.html" class="nav-link active">Профиль</a>
+                    <a href="admin.html" class="nav-link admin-link" title="Admin">⚙️</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main profile-page" id="profileContent">
+            <!-- Content will be loaded by JS -->
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 Project Store. Все проекты бесплатны и безопасны.</p>
+        </footer>
+    </div>
+
+    <script src="device-check.js"></script>
+    <script src="telegram-auth.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Profile page specific code
+        const projects = [
+            { id: 1, name: "TaskFlow Pro", icon: "📋", iconBg: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)" },
+            { id: 2, name: "CodeStudio IDE", icon: "💻", iconBg: "linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)" },
+            { id: 3, name: "SecureVault", icon: "🔐", iconBg: "linear-gradient(135deg, #22c55e 0%, #10b981 100%)" },
+            { id: 4, name: "DesignCraft", icon: "🎨", iconBg: "linear-gradient(135deg, #f59e0b 0%, #f97316 100%)" },
+            { id: 5, name: "CloudSync", icon: "☁️", iconBg: "linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%)" },
+            { id: 6, name: "MediaConvert", icon: "🎬", iconBg: "linear-gradient(135deg, #ec4899 0%, #a855f7 100%)" }
+        ];
+
+        function renderProfile() {
+            const user = getCurrentUser();
+            const content = document.getElementById('profileContent');
+
+            if (!user) {
+                content.innerHTML = `
+                    <div class="not-logged">
+                        <div class="not-logged-icon">🔒</div>
+                        <h1 class="not-logged-title">Требуется авторизация</h1>
+                        <p class="not-logged-text">Войдите в систему, чтобы просматривать свой профиль, историю загрузок и избранные проекты.</p>
+                        <button class="not-logged-btn" onclick="window.location.href='login.html'">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/>
+                            </svg>
+                            Войти
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const typeLabels = {
+                telegram: 'Telegram',
+                google: 'Google',
+                guest: 'Гость'
+            };
+
+            const typeIcons = {
+                telegram: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>`,
+                google: `<svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`,
+                guest: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
+            };
+
+            content.innerHTML = `
+                <div class="profile-header">
+                    <img src="${user.avatar}" alt="${user.name}" class="profile-avatar">
+                    <div class="profile-info">
+                        <h1 class="profile-name">${user.name}</h1>
+                        ${user.username ? `<p class="profile-username">@${user.username}</p>` : ''}
+                        <span class="profile-type ${user.type}">
+                            ${typeIcons[user.type]}
+                            ${typeLabels[user.type]}
+                        </span>
+                        <p class="profile-joined">🗓️ Присоединился ${user.joinedDate}</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="profile-btn" onclick="window.location.href='index.html'">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                            На главную
+                        </button>
+                        <button class="profile-btn logout" onclick="handleLogout()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                            </svg>
+                            Выйти
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="profile-stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="downloadsCount">${user.downloadsCount || 0}</span>
+                            <span class="stat-label">Скачиваний</span>
+                        </div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="favoritesCount">${user.favorites?.length || 0}</span>
+                            <span class="stat-label">В избранном</span>
+                        </div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value">${Math.floor((Date.now() - new Date(user.joinedDate).getTime()) / (1000 * 60 * 60 * 24))}</span>
+                            <span class="stat-label">Дней с нами</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-sections">
+                    <!-- Downloads Section -->
+                    <section class="profile-section">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                                История скачиваний
+                            </h2>
+                            <span class="section-count" id="downloadsBadge">${user.downloads?.length || 0}</span>
+                        </div>
+                        <div class="profile-list" id="downloadsList">
+                            ${renderDownloadsList(user.downloads)}
+                        </div>
+                    </section>
+
+                    <!-- Favorites Section -->
+                    <section class="profile-section">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                Избранное
+                            </h2>
+                            <span class="section-count" id="favoritesBadge">${user.favorites?.length || 0}</span>
+                        </div>
+                        <div class="profile-list" id="favoritesList">
+                            ${renderFavoritesList(user.favorites)}
+                        </div>
+                    </section>
+                </div>
+            `;
+
+            // Add event listeners for remove buttons
+            document.querySelectorAll('.remove-download').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    removeDownload(id);
+                });
+            });
+
+            document.querySelectorAll('.remove-favorite').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    removeFavorite(id);
+                });
+            });
+
+            // Add click handlers for items
+            document.querySelectorAll('.profile-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const id = item.dataset.id;
+                    window.location.href = `index.html#project-${id}`;
+                });
+            });
+        }
+
+        function renderDownloadsList(downloads) {
+            if (!downloads || downloads.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">📥</div>
+                        <h3 class="empty-title">Пока нет загрузок</h3>
+                        <p class="empty-text">Скачивайте проекты и они появятся здесь</p>
+                    </div>
+                `;
+            }
+
+            return downloads.map(d => {
+                const project = projects.find(p => p.id === d.id) || { icon: '📦', iconBg: 'gray', name: 'Unknown' };
+                return `
+                    <div class="profile-item" data-id="${d.id}">
+                        <div class="item-icon" style="background: ${project.iconBg}">${project.icon}</div>
+                        <div class="item-info">
+                            <div class="item-name">${project.name}</div>
+                            <div class="item-meta">${d.date}</div>
+                        </div>
+                        <button class="item-action remove-download" data-id="${d.id}" title="Удалить из истории">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFavoritesList(favorites) {
+            if (!favorites || favorites.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon">⭐</div>
+                        <h3 class="empty-title">Нет избранных проектов</h3>
+                        <p class="empty-text">Добавляйте проекты в избранное, нажимая на ⭐ в карточке</p>
+                    </div>
+                `;
+            }
+
+            return favorites.map(id => {
+                const project = projects.find(p => p.id === id);
+                if (!project) return '';
+                return `
+                    <div class="profile-item" data-id="${project.id}">
+                        <div class="item-icon" style="background: ${project.iconBg}">${project.icon}</div>
+                        <div class="item-info">
+                            <div class="item-name">${project.name}</div>
+                            <div class="item-meta">В избранном</div>
+                        </div>
+                        <button class="item-action remove-favorite" data-id="${project.id}" title="Удалить из избранного">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleLogout() {
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                const user = getCurrentUser();
+                
+                // Use TelegramAuth if available and user is from Telegram
+                if (user?.type === 'telegram' && typeof TelegramAuth !== 'undefined') {
+                    TelegramAuth.logout();
+                } else {
+                    clearUserData();
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        function removeDownload(id) {
+            const user = getCurrentUser();
+            if (user) {
+                user.downloads = user.downloads.filter(d => d.id !== id);
+                saveUserData(user);
+                renderProfile();
+                showToast('Удалено из истории');
+            }
+        }
+
+        function removeFavorite(id) {
+            const user = getCurrentUser();
+            if (user) {
+                user.favorites = user.favorites.filter(f => f !== id);
+                saveUserData(user);
+                renderProfile();
+                showToast('Удалено из избранного');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 24px;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                padding: 16px 32px;
+                border-radius: var(--radius-md);
+                color: var(--text-primary);
+                font-weight: 500;
+                z-index: 300;
+                animation: toastIn 0.3s ease forwards;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // Initialize
+        renderProfile();
+
+        // Add toast animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes toastIn { to { transform: translateX(-50%) translateY(0); } }
+            @keyframes toastOut { to { transform: translateX(-50%) translateY(100px); opacity: 0; } }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

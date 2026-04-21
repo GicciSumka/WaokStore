@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Store — Витрина проектов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Background Effects -->
+        <div class="bg-gradient"></div>
+        <div class="bg-mesh">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header glass">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Project Store</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-link active" data-sort="newest">Новые</button>
+                    <button class="nav-link" data-sort="popular">Популярные</button>
+                    <a href="add-project.html" class="nav-link" title="Добавить проект">+</a>
+                    <a href="profile.html" class="nav-link profile-nav-link">Профиль</a>
+                    <a href="admin.html" class="nav-link admin-link" title="Admin">⚙️</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1 class="hero-title">Витрина проектов</h1>
+                <p class="hero-subtitle">Скачивайте лучшие программы и утилиты в один клик</p>
+                <div class="stats-bar glass">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalProjects">0</span>
+                        <span class="stat-label">проектов</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalDownloads">0</span>
+                        <span class="stat-label">скачиваний</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">бесплатно</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section class="projects-section" id="projectsList">
+                <div class="projects-grid" id="projectsGrid"></div>
+            </section>
+
+            <!-- Project Detail -->
+            <section class="project-detail" id="projectDetail">
+                <button class="back-btn glass" id="backBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Назад</span>
+                </button>
+                <div class="detail-content glass" id="detailContent"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Project Store. Все проекты бесплатны и безопасны.</p>
+        </footer>
+    </div>
+
+    <!-- Download Loading Overlay -->
+    <div class="download-overlay" id="downloadOverlay">
+        <div class="download-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="download-text">Начинаем скачивание...</p>
+    </div>
+
+    <script src="device-check.js"></script>
+    <script src="telegram-auth.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
